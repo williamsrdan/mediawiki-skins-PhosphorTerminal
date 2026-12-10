@@ -1,4 +1,4 @@
-# PhosphorTerminal (MediaWiki 1.43 skin)
+# PhosphorTerminal (MediaWiki 1.47 skin)
 
 A green phosphor computer terminal: glowing dot-matrix text (Doto) on black glass, gold links, red links
 for missing pages, scanlines, a slow flicker and faint falling characters behind the page. Code blocks and the
