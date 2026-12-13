@@ -27,3 +27,20 @@ Optional settings: `$wgPhosphorTerminalLogo` (logo image at the top of the left 
 
 ## Compatibility
 Works with MediaWiki 1.43 (LTS) through 1.47 (LTS). From 1.47 MediaWiki renamed the "namespaces" tab group to "associated-pages"; the skin accepts either.
+
+
+## Screenshots
+
+### With falling code
+
+<img width="1429" height="680" alt="PhosphorTerminal-codeon" src="https://github.com/user-attachments/assets/eff0a93d-2e3f-4921-b37b-e46be3d81965" />
+
+### Without falling code
+
+<img width="1429" height="680" alt="PhosphorTerminal-codeoff" src="https://github.com/user-attachments/assets/ce15242c-7c97-467e-86e2-5d430c54377f" />
+
+
+
+
+
+
