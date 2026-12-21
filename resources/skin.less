@@ -1,0 +1,455 @@
+/*
+ * PhosphorTerminal: a green phosphor terminal. Layout, glass panes, scanlines and the side menus.
+ */
+html {
+	--pt-bg: #020804;
+	--pt-glass: rgba( 2, 14, 6, 0.84 );
+	--pt-g: #5dff8a;
+	--pt-g2: #2fd768;
+	--pt-gd: #1f7a3c;
+	--pt-dim: rgba( 93, 255, 138, 0.55 );
+	--pt-line: rgba( 93, 255, 138, 0.28 );
+	--pt-gold: #f2c14e;
+	--pt-gold2: #ffd977;
+	--pt-goldv: #c99a37;
+	--pt-red: #ff6b5a;
+	--pt-glow: 0 0 2px rgba( 93, 255, 138, 0.9 ), 0 0 8px rgba( 47, 215, 104, 0.55 ), 0 0 18px rgba( 47, 215, 104, 0.25 );
+	--pt-gglow: 0 0 2px rgba( 255, 217, 119, 0.9 ), 0 0 8px rgba( 242, 193, 78, 0.55 ), 0 0 18px rgba( 242, 193, 78, 0.22 );
+	--pt-font: 'PT Doto', 'PT VT323', 'Courier New', monospace;
+	--pt-mono: 'PT VT323', 'Courier New', monospace;
+	color-scheme: dark;
+	background: #020804;
+	scroll-padding-top: 16px;
+}
+
+body {
+	margin: 0;
+	background: var( --pt-bg );
+	color: var( --pt-g );
+	font: 700 19px/1.5 var( --pt-font );
+	letter-spacing: 0.02em;
+	text-shadow: var( --pt-glow );
+	overflow-x: clip;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+a {
+	color: var( --pt-gold );
+	text-decoration: none;
+	text-shadow: var( --pt-gglow );
+
+	&:visited {
+		color: var( --pt-goldv );
+	}
+
+	&:hover,
+	&:focus-visible {
+		color: var( --pt-gold2 );
+		text-decoration: underline;
+		outline: none;
+	}
+
+	&.new,
+	&.new:visited {
+		color: var( --pt-red );
+		text-shadow: 0 0 6px rgba( 255, 107, 90, 0.5 );
+	}
+}
+
+::selection {
+	background: rgba( 93, 255, 138, 0.35 );
+	color: #eafff0;
+}
+
+.pt-js-only {
+	display: none;
+}
+
+.client-js .pt-js-only {
+	display: block;
+}
+
+/* ---------- The falling characters and the glass ---------- */
+#pt-rain {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 0;
+	opacity: 0.32;
+	pointer-events: none;
+}
+
+.pt-rain-off #pt-rain {
+	display: none;
+}
+
+#pt-crt {
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	pointer-events: none;
+	background:
+		repeating-linear-gradient( 0deg, rgba( 0, 0, 0, 0.28 ) 0 1px, transparent 1px 3px ),
+		radial-gradient( ellipse 120% 100% at 50% 50%, transparent 55%, rgba( 0, 0, 0, 0.75 ) 100% );
+	animation: pt-flick 6s infinite;
+
+	&::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		height: 30%;
+		background: linear-gradient( 180deg, transparent, rgba( 93, 255, 138, 0.05 ) 50%, transparent );
+		animation: pt-sweep 7s linear infinite;
+	}
+}
+
+@keyframes pt-flick {
+	0%,
+	48%,
+	50%,
+	100% {
+		opacity: 1;
+	}
+
+	49% {
+		opacity: 0.93;
+	}
+}
+
+@keyframes pt-sweep {
+	from {
+		transform: translateY( -100% );
+	}
+
+	to {
+		transform: translateY( 420% );
+	}
+}
+
+/* ---------- Layout: menu / screen / tools ---------- */
+#mw-wrapper {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: minmax( 180px, 240px ) minmax( 0, 1fr ) minmax( 180px, 240px );
+	grid-template-areas: 'nav main tools';
+	align-items: start;
+	gap: 14px;
+	max-width: 1560px;
+	min-height: 100vh;
+	margin: 0 auto;
+	padding: 14px ~"max( 14px, 2vw )";
+}
+
+#mw-site-navigation {
+	grid-area: nav;
+}
+
+#mw-content-container {
+	grid-area: main;
+	min-width: 0;
+}
+
+#mw-related-navigation {
+	grid-area: tools;
+}
+
+.pt-pane() {
+	background: var( --pt-glass );
+	border: 1px solid var( --pt-line );
+	box-shadow: inset 0 0 30px rgba( 47, 215, 104, 0.08 ), 0 0 12px rgba( 47, 215, 104, 0.12 );
+}
+
+#mw-content-block {
+	.pt-pane();
+	min-height: 80vh;
+	padding: clamp( 16px, 3vw, 34px ) clamp( 16px, 3.4vw, 44px );
+}
+
+.pt-panel {
+	.pt-pane();
+	position: sticky;
+	top: 14px;
+	max-height: calc( 100vh - 28px );
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var( --pt-gd ) transparent;
+	padding: 12px 14px;
+}
+
+.pt-panel ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.pt-panel li {
+	margin: 0;
+	padding: 0;
+}
+
+.pt-panel .mw-portlet {
+	margin: 0 0 10px;
+}
+
+// Each chunk's own <h2> only repeats the <h3> inside it, so keep it for screen readers only
+.pt-panel .sidebar-chunk > h2,
+#p-search h3 {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset( 50% );
+}
+
+.pt-panel h3 {
+	margin: 12px 0 4px;
+	padding: 0 0 3px;
+	border: 0;
+	border-bottom: 1px dashed var( --pt-line );
+	font-family: var( --pt-font );
+	font-size: 0.82em;
+	font-weight: 900;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var( --pt-dim );
+	text-shadow: none;
+}
+
+.pt-panel li a {
+	display: block;
+	padding: 3px 0 3px 1.25em;
+	text-indent: -1.25em;
+
+	&::before {
+		content: '> ';
+		color: var( --pt-gd );
+		text-shadow: none;
+	}
+
+	&:hover::before,
+	&:focus-visible::before {
+		content: '>>';
+		color: var( --pt-g );
+	}
+}
+
+// Notification icons (Echo) stay as small labels in a row
+#personal-extra ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+}
+
+#personal-extra li a::before {
+	content: none;
+}
+
+// Site name / logo
+#p-logo {
+	margin: 0 0 10px;
+
+	a {
+		display: block;
+		color: var( --pt-g );
+		text-shadow: var( --pt-glow );
+		font-size: 1.35em;
+		font-weight: 900;
+		line-height: 1.15;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		text-decoration: none;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		filter: drop-shadow( 0 0 4px var( --pt-g2 ) );
+	}
+}
+
+// Search: a command line with a blinking cursor
+#p-search {
+	margin: 0 0 8px;
+
+	form,
+	#simpleSearch,
+	#searchInput-container {
+		position: relative;
+		display: block;
+		margin: 0;
+		padding: 0;
+	}
+
+	#simpleSearch::before {
+		content: '>';
+		position: absolute;
+		left: 0;
+		top: 50%;
+		transform: translateY( -50% );
+		color: var( --pt-dim );
+	}
+
+	input[ type='search' ],
+	#searchInput {
+		display: block;
+		width: 100%;
+		min-height: 36px;
+		padding: 4px 30px 4px 16px;
+		border: 0;
+		border-bottom: 1px solid var( --pt-line );
+		border-radius: 0;
+		background: transparent;
+		color: var( --pt-g );
+		caret-color: var( --pt-g );
+		font: inherit;
+		font-size: 16px;
+		text-shadow: var( --pt-glow );
+		-webkit-appearance: none;
+		appearance: none;
+
+		&::placeholder {
+			color: var( --pt-gd );
+			text-shadow: none;
+		}
+
+		&:focus {
+			outline: none;
+			border-bottom-color: var( --pt-g );
+		}
+	}
+
+	.searchButton,
+	#searchButton,
+	#mw-searchButton {
+		position: absolute;
+		top: 50%;
+		right: 0;
+		width: 26px;
+		height: 30px;
+		margin-top: -15px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		font-size: 0;
+		cursor: pointer;
+
+		&::before {
+			content: '';
+			display: inline-block;
+			width: 0.55rem;
+			height: 1rem;
+			background: var( --pt-g );
+			box-shadow: var( --pt-glow );
+			vertical-align: middle;
+			animation: pt-blink 1s steps( 1 ) infinite;
+		}
+	}
+}
+
+@keyframes pt-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+// The rain switch
+#pt-rain-btn {
+	min-height: 34px;
+	padding: 4px 10px;
+	border: 1px solid var( --pt-g );
+	background: rgba( 93, 255, 138, 0.14 );
+	color: var( --pt-g );
+	font: inherit;
+	font-size: 0.8em;
+	text-shadow: var( --pt-glow );
+	cursor: pointer;
+
+	&::before {
+		content: '[ON] ';
+	}
+
+	&[ aria-pressed='false' ] {
+		border-color: var( --pt-line );
+		background: transparent;
+
+		&::before {
+			content: '[OFF] ';
+		}
+	}
+
+	&:focus-visible {
+		outline: 1px solid var( --pt-gold );
+	}
+}
+
+#user-tools {
+	margin-top: 6px;
+}
+
+/* ---------- Narrower screens: both menus above the screen ---------- */
+@media ( max-width: 980px ) {
+	#mw-wrapper {
+		grid-template-columns: minmax( 0, 1fr ) minmax( 0, 1fr );
+		grid-template-areas:
+			'nav tools'
+			'main main';
+	}
+
+	.pt-panel {
+		position: static;
+		max-height: none;
+		overflow: visible;
+	}
+
+	.pt-panel ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 16px;
+	}
+}
+
+@media ( max-width: 600px ) {
+	body {
+		font-size: 17px;
+	}
+
+	#mw-wrapper {
+		grid-template-columns: minmax( 0, 1fr );
+		grid-template-areas: 'nav' 'tools' 'main';
+		gap: 10px;
+		padding: 8px;
+	}
+
+	#pt-rain {
+		opacity: 0.22;
+	}
+}
+
+/* ---------- Accessibility ---------- */
+@media ( forced-colors: active ) {
+	#pt-rain,
+	#pt-crt {
+		display: none;
+	}
+
+	body,
+	a {
+		text-shadow: none;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

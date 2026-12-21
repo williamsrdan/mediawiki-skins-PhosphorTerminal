@@ -1,0 +1,113 @@
+{
+	"name": "PhosphorTerminal",
+	"version": "1.0.1",
+	"author": [
+		"Based on the Timeless skin by Isarra Yos and others"
+	],
+	"url": "https://www.mediawiki.org/wiki/Skin:PhosphorTerminal",
+	"descriptionmsg": "phosphorterminal-desc",
+	"namemsg": "skinname-phosphorterminal",
+	"license-name": "GPL-2.0-or-later",
+	"type": "skin",
+	"requires": {
+		"MediaWiki": ">= 1.43.0"
+	},
+	"ValidSkinNames": {
+		"phosphorterminal": {
+			"displayname": "PhosphorTerminal",
+			"class": "MediaWiki\\Skin\\PhosphorTerminal\\SkinPhosphorTerminal",
+			"args": [
+				{
+					"name": "phosphorterminal",
+					"supportsMwHeading": true,
+					"bodyOnly": true,
+					"template": "MediaWiki\\Skin\\PhosphorTerminal\\PhosphorTerminalTemplate",
+					"responsive": true,
+					"styles": [
+						"skins.phosphorterminal"
+					],
+					"scripts": [
+						"skins.phosphorterminal.js"
+					]
+				}
+			]
+		}
+	},
+	"MessagesDirs": {
+		"PhosphorTerminal": [
+			"i18n"
+		]
+	},
+	"config": {
+		"PhosphorTerminalLogo": {
+			"value": null,
+			"description": "Optional logo image for the left panel, set as you would $wgLogo."
+		},
+		"PhosphorTerminalWordmark": {
+			"value": null,
+			"description": "Optional image to show instead of the site title text in the left panel."
+		}
+	},
+	"ResourceModules": {
+		"skins.phosphorterminal": {
+			"class": "MediaWiki\\ResourceLoader\\SkinModule",
+			"features": {
+				"normalize": true,
+				"logo": false,
+				"elements": true,
+				"content-links": true,
+				"content-links-external": true,
+				"content-media": true,
+				"content-body": true,
+				"content-tables": true,
+				"interface-core": true,
+				"interface-category": true,
+				"interface-edit-section-links": true,
+				"interface-indicators": true,
+				"interface-site-notice": true,
+				"interface-subtitle": true,
+				"interface-message-box": true,
+				"interface-user-message": true,
+				"toc": true,
+				"i18n-ordered-lists": true,
+				"i18n-all-lists-margins": true,
+				"i18n-headings": true
+			},
+			"styles": {
+				"resources/fonts.less": {
+					"media": "screen"
+				},
+				"resources/skin.less": {
+					"media": "screen"
+				},
+				"resources/content.less": {
+					"media": "screen"
+				},
+				"resources/forms.less": {
+					"media": "screen"
+				},
+				"resources/print.css": {
+					"media": "print"
+				}
+			}
+		},
+		"skins.phosphorterminal.js": {
+			"scripts": [
+				"resources/main.js"
+			]
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "",
+		"remoteSkinPath": "PhosphorTerminal"
+	},
+	"ResourceModuleSkinStyles": {
+		"phosphorterminal": {
+			"+oojs-ui-core.styles": "resources/ooui.less"
+		}
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Skin\\PhosphorTerminal\\": "includes/"
+	},
+	"manifest_version": 2
+}

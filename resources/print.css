@@ -1,0 +1,48 @@
+/* Print: plain black on white, no screen effects */
+html,
+body {
+	background: #fff !important;
+	color: #000 !important;
+	text-shadow: none !important;
+}
+
+#pt-rain,
+#pt-crt,
+.pt-panel,
+#mw-page-header-links,
+.mw-editsection,
+.mw-indicators {
+	display: none !important;
+}
+
+#mw-wrapper {
+	display: block;
+	padding: 0;
+}
+
+#mw-content-block {
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+body,
+#content,
+#firstHeading,
+#bodyContent h2,
+#bodyContent h3 {
+	font-family: 'Courier New', Courier, monospace;
+	color: #000;
+}
+
+#content a {
+	color: #000;
+	text-decoration: underline;
+	text-shadow: none;
+}
+
+a.external::after {
+	content: ' (' attr( href ) ')';
+	font-size: 80%;
+}

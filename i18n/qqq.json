@@ -1,0 +1,31 @@
+{
+	"@metadata": {
+		"authors": [
+			"Based on the Timeless skin by Isarra"
+		]
+	},
+	"skinname-phosphorterminal": "{{optional}}\nName of the PhosphorTerminal skin.",
+	"phosphorterminal-desc": "{{desc|what=skin|name=PhosphorTerminal}}",
+	"phosphorterminal-anonymous": "Label for anonymous (not logged in) user menu\n{{Identical|Anonymous}}",
+	"phosphorterminal-loggedinas": "Note for personal menu for logged in users noting their current username\n\nParameters:\n* $1 - username",
+	"phosphorterminal-notloggedin": "Note for personal menu for anonymous users clarifying that they are not logged in\n{{Identical|Not logged in}}",
+	"phosphorterminal-userpage": "User page/profile link label in the personal menu\n{{Identical|User page}}\nParameters:\n* $1 - username, used for GENDER",
+	"phosphorterminal-talkpage": "Talk page link label in the personal menu.\nParameters:\n* $1 - username, used for GENDER",
+	"phosphorterminal-pagelog": "Label for Special:Log link for the page. The page is singular.",
+	"phosphorterminal-more": "Label for the more tools dropdown menu in the page actions toolbar\n{{Identical|More}}",
+	"phosphorterminal-sitetools": "Label for general site tools menu in sidebar",
+	"phosphorterminal-pageactions": "Label for some page actions",
+	"phosphorterminal-userpagetools": "Label for actions associated with a user page.",
+	"phosphorterminal-action-addsection": "Label for newsection link on talkpages",
+	"phosphorterminal-view-view": "Label for the 'view' link action tab\n{{Identical|Read}}",
+	"phosphorterminal-pagemisc": "Label for more tools\n{{Identical|More}}",
+	"phosphorterminal-namespaces": "Label for page namespaces and watch tools\n{{Identical|Namespace}}",
+	"phosphorterminal-pagetools": "Label for other page tools",
+	"phosphorterminal-languages": "Label for the other languages dropdown\n{{Identical|Language}}",
+	"phosphorterminal-projects": "Label for the other projects dropdown",
+	"phosphorterminal-sitetitle": "{{ignore}}\nSite title for site banner",
+	"phosphorterminal-view-history": "Text used on the history tab.\n\n{{Identical|History}}",
+	"phosphorterminal-action-undelete": "It is tab label. It's really can be named ''nstab-undelete''. Parameters:\n* $1 - number of edits",
+	"phosphorterminal-display": "Heading above the button that switches the background animation on or off.",
+	"phosphorterminal-rain": "Label of the button that switches the falling-characters background animation on or off."
+}

@@ -1,0 +1,114 @@
+/* Forms, buttons and the edit box: terminal input fields */
+#content {
+	input,
+	select,
+	textarea,
+	button {
+		font-family: var( --pt-mono );
+		font-weight: 400;
+		font-size: 19px;
+		letter-spacing: 0.02em;
+		color: var( --pt-g );
+		text-shadow: 0 0 4px rgba( 47, 215, 104, 0.5 );
+	}
+
+	input[ type='text' ],
+	input[ type='search' ],
+	input[ type='password' ],
+	input[ type='email' ],
+	input[ type='url' ],
+	input[ type='number' ],
+	input:not( [ type ] ),
+	select,
+	textarea {
+		padding: 5px 8px;
+		background: rgba( 0, 0, 0, 0.45 );
+		border: 1px solid var( --pt-line );
+		border-radius: 0;
+		caret-color: var( --pt-g );
+
+		&:focus {
+			outline: none;
+			border-color: var( --pt-g );
+			box-shadow: 0 0 8px rgba( 47, 215, 104, 0.35 );
+		}
+	}
+
+	select option {
+		background: #031208;
+	}
+
+	textarea {
+		width: 100%;
+		line-height: 1.3;
+	}
+
+	#wpTextbox1,
+	.mw-editfont-monospace,
+	.mw-editfont-sans-serif,
+	.mw-editfont-serif {
+		font-family: var( --pt-mono );
+		font-size: 20px;
+		line-height: 1.3;
+	}
+
+	input[ type='submit' ],
+	input[ type='button' ],
+	input[ type='reset' ],
+	button {
+		min-height: 36px;
+		padding: 4px 14px;
+		background: rgba( 93, 255, 138, 0.1 );
+		border: 1px solid var( --pt-g2 );
+		border-radius: 0;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			background: rgba( 93, 255, 138, 0.22 );
+			outline: none;
+			box-shadow: 0 0 10px rgba( 47, 215, 104, 0.45 );
+		}
+
+		&:disabled {
+			opacity: 0.5;
+			cursor: default;
+		}
+	}
+
+	input[ type='checkbox' ],
+	input[ type='radio' ] {
+		accent-color: var( --pt-g2 );
+	}
+
+	fieldset {
+		margin: 10px 0;
+		padding: 8px 12px;
+		border: 1px dashed var( --pt-line );
+	}
+
+	legend {
+		padding: 0 6px;
+		font-family: var( --pt-font );
+		font-weight: 900;
+		color: var( --pt-dim );
+	}
+}
+
+#editform .editOptions {
+	margin-top: 10px;
+	padding: 10px 12px;
+	background: transparent;
+	border: 1px dashed var( --pt-line );
+	font-size: 0.85em;
+}
+
+#editform .wikiEditor-ui,
+#editform .wikiEditor-ui-toolbar,
+#editform .wikiEditor-ui-toolbar .tabs,
+#editform .wikiEditor-ui-toolbar .sections,
+#editform .wikiEditor-ui-view {
+	background: rgba( 0, 0, 0, 0.35 );
+	border-color: var( --pt-line );
+	color: var( --pt-g );
+}

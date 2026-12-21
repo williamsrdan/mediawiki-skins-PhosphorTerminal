@@ -1,0 +1,530 @@
+/* Page content on the screen */
+#content {
+	font-size: 1em;
+	line-height: 1.5;
+	color: var( --pt-g );
+	overflow-wrap: break-word;
+}
+
+#siteSub {
+	display: none;
+}
+
+#firstHeading,
+.mw-first-heading {
+	margin: 0 0 4px;
+	padding: 0;
+	border: 0;
+	font-family: var( --pt-font );
+	font-size: clamp( 32px, 4.6vw, 52px );
+	font-weight: 900;
+	line-height: 1.05;
+	letter-spacing: 0.04em;
+	color: var( --pt-g );
+}
+
+#contentSub,
+#contentSub2 {
+	margin: 0 0 16px;
+	font-size: 0.8em;
+	color: var( --pt-dim );
+}
+
+#bodyContent h1,
+#bodyContent h2,
+#bodyContent h3,
+#bodyContent h4,
+#bodyContent h5,
+#bodyContent h6 {
+	font-family: var( --pt-font );
+	font-weight: 900;
+	color: var( --pt-g );
+	border: 0;
+	line-height: 1.15;
+}
+
+#bodyContent h2,
+.mw-heading2 {
+	margin: 28px 0 8px;
+	padding-bottom: 4px;
+	border-bottom: 1px solid var( --pt-line );
+	font-size: 1.4em;
+}
+
+#bodyContent .mw-heading2 h2 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+#bodyContent h2::before {
+	content: '## ';
+	color: var( --pt-gd );
+	text-shadow: none;
+}
+
+#bodyContent h3 {
+	margin: 22px 0 6px;
+	font-size: 1.18em;
+}
+
+#bodyContent h3::before {
+	content: '### ';
+	color: var( --pt-gd );
+	text-shadow: none;
+}
+
+#bodyContent h4,
+#bodyContent h5,
+#bodyContent h6 {
+	margin: 16px 0 4px;
+	font-size: 1.05em;
+}
+
+.mw-heading {
+	border: 0;
+}
+
+.mw-heading2 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0 12px;
+}
+
+#bodyContent p {
+	margin: 0 0 14px;
+}
+
+#bodyContent ul {
+	margin: 0 0 14px;
+	padding-left: 1.4em;
+	list-style: none;
+}
+
+#bodyContent ul > li {
+	position: relative;
+}
+
+#bodyContent ul > li::before {
+	content: '\25A0';
+	position: absolute;
+	left: -1.2em;
+	top: 0.05em;
+	font-size: 0.8em;
+	color: var( --pt-g2 );
+}
+
+#bodyContent ul ul > li::before {
+	content: '\25A1';
+}
+
+#bodyContent ol {
+	margin: 0 0 14px;
+	padding-left: 2em;
+}
+
+#bodyContent li {
+	margin-bottom: 2px;
+}
+
+#bodyContent dt {
+	font-weight: 900;
+}
+
+#bodyContent dd {
+	margin-left: 1.4em;
+}
+
+#bodyContent blockquote {
+	margin: 10px 0 14px;
+	padding: 4px 0 4px 1em;
+	border-left: 3px solid var( --pt-line );
+	color: #9dffb7;
+}
+
+#bodyContent hr {
+	height: 0;
+	margin: 18px 0;
+	border: 0;
+	border-top: 1px dashed var( --pt-line );
+}
+
+#bodyContent pre,
+#bodyContent code,
+#bodyContent .mw-code,
+#bodyContent kbd,
+#bodyContent samp,
+#bodyContent tt {
+	font-family: var( --pt-mono );
+	font-weight: 400;
+	font-size: 1.05em;
+	letter-spacing: 0;
+	color: var( --pt-g );
+	background: rgba( 0, 0, 0, 0.35 );
+	border: 1px dashed var( --pt-line );
+	border-radius: 0;
+}
+
+#bodyContent pre,
+#bodyContent .mw-code {
+	padding: 8px 12px;
+	overflow-x: auto;
+	line-height: 1.3;
+	white-space: pre-wrap;
+}
+
+#bodyContent code {
+	padding: 0 4px;
+	border-style: solid;
+}
+
+// Tables
+#bodyContent table {
+	color: var( --pt-g );
+	border-collapse: collapse;
+}
+
+#bodyContent table.wikitable,
+#bodyContent table.mw-datatable {
+	max-width: 100%;
+	margin: 6px 0 16px;
+	background: transparent;
+	border: 1px solid var( --pt-line );
+	color: var( --pt-g );
+	font-size: 0.9em;
+
+	> tr > th,
+	> tr > td,
+	> * > tr > th,
+	> * > tr > td {
+		padding: 4px 10px;
+		border: 1px solid var( --pt-line );
+		background: transparent;
+		color: inherit;
+	}
+
+	> tr > th,
+	> * > tr > th {
+		background: rgba( 93, 255, 138, 0.1 );
+		font-weight: 900;
+	}
+}
+
+#bodyContent .infobox,
+#bodyContent .thumbinner,
+#bodyContent .navbox,
+#bodyContent .toc,
+#toc,
+.mw-toc {
+	background: rgba( 93, 255, 138, 0.04 );
+	border: 1px solid var( --pt-line );
+	color: var( --pt-g );
+}
+
+#bodyContent .thumbinner {
+	padding: 4px;
+	font-size: 0.85em;
+	line-height: 1.25;
+}
+
+#bodyContent .thumbimage,
+#bodyContent img {
+	max-width: 100%;
+	height: auto;
+}
+
+#bodyContent .thumbimage {
+	border: 1px solid var( --pt-line );
+}
+
+// Contents box
+#toc,
+.toc,
+.mw-toc {
+	display: table;
+	padding: 8px 16px 8px 12px;
+	margin: 6px 0 16px;
+	font-size: 0.9em;
+	line-height: 1.35;
+
+	h2,
+	.toctitle h2 {
+		margin: 0 0 4px;
+		padding: 0;
+		border: 0;
+		font-size: 1em;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var( --pt-dim );
+	}
+
+	h2::before {
+		content: none;
+	}
+
+	ul {
+		margin: 0;
+		padding-left: 1em;
+		list-style: none;
+	}
+
+	ul li::before {
+		content: none;
+	}
+
+	.tocnumber {
+		color: var( --pt-dim );
+	}
+}
+
+.mw-editsection,
+.mw-editsection-like {
+	font-size: 0.7em;
+	font-weight: 500;
+	color: var( --pt-dim );
+}
+
+.mw-editsection-bracket {
+	color: var( --pt-gd );
+}
+
+// Category links at the foot of a page
+#catlinks,
+.catlinks {
+	margin: 24px 0 0;
+	padding: 8px 0 0;
+	border: 0;
+	border-top: 1px solid var( --pt-line );
+	background: transparent;
+	font-size: 0.85em;
+	color: var( --pt-dim );
+
+	ul {
+		display: inline;
+		margin: 0;
+		padding: 0;
+	}
+
+	li {
+		display: inline-block;
+		margin: 0 12px 0 0;
+		padding: 0;
+		border: 0;
+	}
+
+	li::before {
+		content: none;
+	}
+}
+
+#content #catlinks li::before {
+	content: none;
+}
+
+#content #catlinks li + li::before {
+	content: '| ';
+	position: static;
+	color: var( --pt-gd );
+	font-size: 1em;
+}
+
+// Category tree (CategoryTree extension): keep its arrows, coloured phosphor green
+#content .CategoryTreeToggle,
+#content .CategoryTreeToggle:visited {
+	background-color: var( --pt-g );
+}
+
+#content .CategoryTreeEmptyBullet {
+	background-color: var( --pt-gd );
+}
+
+#content li:has( > .CategoryTreeSection )::before,
+#content li:has( > .CategoryTreeItem )::before {
+	content: none;
+}
+
+// Messages and notices
+.mw-message-box,
+.cdx-message,
+.warningbox,
+.errorbox,
+.successbox {
+	margin: 10px 0;
+	padding: 8px 12px;
+	background: rgba( 93, 255, 138, 0.06 );
+	border: 1px solid var( --pt-line );
+	border-left-width: 4px;
+	color: var( --pt-g );
+}
+
+.mw-message-box-warning,
+.cdx-message--warning,
+.warningbox {
+	border-left-color: var( --pt-gold );
+	color: var( --pt-gold2 );
+	text-shadow: var( --pt-gglow );
+}
+
+.mw-message-box-error,
+.cdx-message--error,
+.errorbox,
+.error {
+	border-left-color: var( --pt-red );
+	color: #ffb3a8;
+	text-shadow: 0 0 6px rgba( 255, 107, 90, 0.4 );
+}
+
+.mw-message-box-success,
+.successbox {
+	border-left-color: var( --pt-g );
+}
+
+#siteNotice {
+	margin-bottom: 14px;
+}
+
+.mw-indicators {
+	float: right;
+	font-size: 0.85em;
+}
+
+// Page tabs (Page / Discussion / Read / Edit / History)
+#mw-page-header-links {
+	margin: 0 0 14px;
+	font-size: 0.85em;
+
+	.mw-portlet {
+		display: inline-block;
+		margin: 0 18px 4px 0;
+		vertical-align: top;
+	}
+
+	h3 {
+		display: none;
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 18px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		margin: 0;
+		padding: 0;
+	}
+
+	li.selected a {
+		color: var( --pt-g );
+		text-shadow: var( --pt-glow );
+		text-decoration: underline;
+	}
+
+	li.selected a::before {
+		content: '[';
+	}
+
+	li.selected a::after {
+		content: ']';
+	}
+}
+
+// Footer: the status line
+#mw-footer-container,
+.mw-footer-container {
+	clear: both;
+	margin-top: 26px;
+	padding-top: 10px;
+	border-top: 1px solid var( --pt-line );
+	font-size: 0.72em;
+	line-height: 1.4;
+	color: var( --pt-dim );
+	text-shadow: none;
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li::before {
+		content: none;
+	}
+
+	#footer-info li,
+	#footer-places li {
+		display: inline-block;
+		margin: 0 14px 0 0;
+	}
+
+	#footer-info li:first-child::before {
+		content: 'SYS: ';
+	}
+
+	#footer-icons {
+		margin-top: 8px;
+	}
+
+	#footer-icons li {
+		display: inline-block;
+		margin-right: 8px;
+		opacity: 0.6;
+		filter: grayscale( 1 ) sepia( 1 ) hue-rotate( 70deg ) saturate( 3 );
+	}
+
+	a {
+		color: var( --pt-goldv );
+	}
+}
+
+// History, recent changes and diffs
+.mw-changeslist li::before,
+.mw-contributions-list li::before,
+#pagehistory li::before {
+	content: none;
+}
+
+table.diff {
+	background: transparent;
+	color: var( --pt-g );
+	font-family: var( --pt-mono );
+	font-weight: 400;
+	font-size: 1.05em;
+}
+
+.diff-addedline,
+.diff-deletedline,
+.diff-context {
+	background: rgba( 0, 0, 0, 0.35 );
+	color: var( --pt-g );
+	border-color: var( --pt-line );
+}
+
+.diff-addedline {
+	border-color: var( --pt-g2 );
+}
+
+.diff-deletedline {
+	border-color: var( --pt-red );
+}
+
+.diff-addedline .diffchange {
+	background: rgba( 93, 255, 138, 0.3 );
+}
+
+.diff-deletedline .diffchange {
+	background: rgba( 255, 107, 90, 0.35 );
+}
+
+.mw-plusminus-pos {
+	color: var( --pt-g );
+}
+
+.mw-plusminus-neg {
+	color: var( --pt-red );
+}

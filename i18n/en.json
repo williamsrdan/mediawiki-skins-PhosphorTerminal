@@ -1,0 +1,31 @@
+{
+	"@metadata": {
+		"authors": [
+			"Based on the Timeless skin by Isarra"
+		]
+	},
+	"skinname-phosphorterminal": "PhosphorTerminal",
+	"phosphorterminal-desc": "A green phosphor computer terminal skin: glowing dot-matrix text on black, gold links, scanlines and faint falling characters.",
+	"phosphorterminal-anonymous": "Anonymous",
+	"phosphorterminal-loggedinas": "Logged in as '''$1'''",
+	"phosphorterminal-notloggedin": "Not logged in",
+	"phosphorterminal-userpage": "{{GENDER:$1|User}} page",
+	"phosphorterminal-talkpage": "{{GENDER:$1|User}} talk",
+	"phosphorterminal-pagelog": "Page logs",
+	"phosphorterminal-more": "More",
+	"phosphorterminal-sitetools": "Wiki tools",
+	"phosphorterminal-pageactions": "Page tools",
+	"phosphorterminal-userpagetools": "User page tools",
+	"phosphorterminal-action-addsection": "New topic",
+	"phosphorterminal-view-view": "Read",
+	"phosphorterminal-pagemisc": "More",
+	"phosphorterminal-namespaces": "Namespaces",
+	"phosphorterminal-pagetools": "Page actions",
+	"phosphorterminal-languages": "Languages",
+	"phosphorterminal-projects": "Other projects",
+	"phosphorterminal-sitetitle": "{{int:Sitetitle}}",
+	"phosphorterminal-view-history": "History",
+	"phosphorterminal-action-undelete": "Undelete {{PLURAL:$1|one edit|$1 edits}}",
+	"phosphorterminal-display": "Display",
+	"phosphorterminal-rain": "Falling characters"
+}
