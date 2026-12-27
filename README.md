@@ -7,6 +7,7 @@ the page.
 <img width="1429" height="680" alt="PhosphorTerminal with falling code on" src="https://github.com/user-attachments/assets/eff0a93d-2e3f-4921-b37b-e46be3d81965" />
 
 - **MediaWiki:** 1.43 (LTS) to 1.47
+- **Author:** WilliamsRDan
 - **License:** GPL-2.0-or-later (see `LICENSE`). Bundled fonts are under the SIL Open Font License 1.1
   (`resources/fonts/`).
 - **Documentation:** [Skin:PhosphorTerminal](https://www.mediawiki.org/wiki/Skin:PhosphorTerminal) on mediawiki.org
@@ -69,7 +70,8 @@ The colours are CSS custom properties on the `<html>` element (`--pt-g`, `--pt-g
 <img width="1429" height="680" alt="PhosphorTerminal with falling code off" src="https://github.com/user-attachments/assets/ce15242c-7c97-467e-86e2-5d430c54377f" />
 
 ## Credits
+- PhosphorTerminal is by **WilliamsRDan**, built with Claude (Anthropic): the terminal design, glowing lettering,
+  CRT screen effect, falling characters and Display switch.
 - Layout and PHP template derived from the [Timeless](https://www.mediawiki.org/wiki/Skin:Timeless) skin
   (GPL-2.0-or-later) by Isarra Yos and contributors.
 - Fonts: Doto and VT323, SIL Open Font License 1.1.
-- Skin by WilliamsRDan, built with Claude (Anthropic).
